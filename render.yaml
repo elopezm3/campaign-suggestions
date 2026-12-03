@@ -1,0 +1,9 @@
+services:
+  - type: web
+    name: campaign-suggestions
+    runtime: docker
+    plan: free
+    healthCheckPath: /up
+    envVars:
+      - key: SECRET_KEY_BASE
+        generateValue: true

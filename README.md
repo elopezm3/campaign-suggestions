@@ -10,6 +10,11 @@ Accepting one creates a draft campaign and opens it.
 
 Built as a feature prototype for an email marketing platform.
 
+No AI model is called, so it costs nothing to run. The suggestions come from a
+rules engine (`app/services/suggestion_generator.rb`) that measures real
+engagement and fills in authored copy. Swapping in a model would mean building
+a prompt from those same measured facts.
+
 ## Running it
 
 Rails serves JSON. Vite serves the interface and proxies `/api` to Rails, so
@@ -77,17 +82,13 @@ Three tools: `suggest_campaigns`, `dismiss_suggestion`,
 Rails serves the built SPA, so it deploys as a single app. The Docker build
 compiles the frontend and bakes the seeded database into the image.
 
-```bash
-brew install flyctl
-fly auth login
-fly apps create campaign-suggestions
-fly secrets set SECRET_KEY_BASE=$(bin/rails secret)
-fly deploy --ha=false
-fly scale count 1
-```
+Deployed on Render's free tier from `render.yaml`: in Render, **New → Blueprint**,
+pick this repo, **Apply**. It sleeps after 15 idle minutes and takes about a
+minute to wake. The disk resets on every wake, which returns the demo to its
+seeded state.
 
-Run on **one machine only**. The SQLite database ships inside the image, so two
-machines means two independent copies and writes land in whichever one answered.
+Run **one instance only**. The SQLite database ships inside the image, so two
+instances means two independent copies.
 
 Seeded dates are relative to build time, so redeploy to refresh them.
 

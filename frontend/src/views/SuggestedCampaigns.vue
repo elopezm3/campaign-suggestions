@@ -59,7 +59,12 @@ async function draft(id) {
   <div class="mx-auto max-w-[1200px] px-6 pt-4 pb-20">
     <PageTitle eyebrow="Kestrel Supply Co." title="AI suggested campaigns">
       <template #lead><AppNav /></template>
-      <template #subtitle>{{ subtitle }}</template>
+      <template #subtitle>
+        {{ subtitle }}
+        <span class="mt-1 block text-[13px] text-subtle">
+          Demo: suggestions come from a rules engine over real engagement data. No AI model is called.
+        </span>
+      </template>
       <template #actions>
         <button
           type="button"
